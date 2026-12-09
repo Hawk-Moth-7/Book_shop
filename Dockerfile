@@ -12,8 +12,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # файл базы живёт вне слоёв контейнера и переживает пересоздание
+RUN mkdir -p /data
 ENV SHOP_DB_PATH=/data/shop.db
-VOLUME /data
 
 EXPOSE 8000
 CMD ["sh", "-c", "uvicorn server:app --host 0.0.0.0 --port ${SHOP_PORT:-8000}"]
