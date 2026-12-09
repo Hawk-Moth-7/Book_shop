@@ -138,4 +138,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with sqlite3.connect(DB_PATH) as conn:
+        tables = conn.execute(
+            "SELECT name FROM sqlite_master "
+            "WHERE type='table' "
+            "AND name NOT LIKE 'sqlite_%'"
+        ).fetchall()
+
+    if not tables:
+        main()
+    else:
+        print("База данных уже существует.")
