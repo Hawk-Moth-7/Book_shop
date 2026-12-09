@@ -1,0 +1,7 @@
+shop.db
+.git
+__pycache__
+*.pyc
+*.whl
+README.md
+tz.md

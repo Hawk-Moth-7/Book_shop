@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="ru">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Книжный магазин «Читающие мотыльки»">
-    <title>Преступление и наказание — Читающие мотыльки</title>
+    <title>Книга — Читающие мотыльки</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -19,43 +19,46 @@
             <a href="main.html">Главная</a>
             <a href="catalog.html" aria-current="page">Каталог</a>
             <a href="cart.html">Корзина</a>
+            <a href="later.html">Прочитать позже</a>
             <a href="about.html">О магазине</a>
             <a href="contacts.html">Контакты</a>
+                <a href="login.html">Войти</a>
         </nav>
     </header>
 
-    <main class="">
+    <main>
+        <!-- Одна страница для всех книг: номер книги берётся из адреса (?id=N),
+             все данные страница получает от сервера -->
         <nav class="crumbs" aria-label="Хлебные крошки">
-            <a href="catalog.html">Каталог</a>
-            / Преступление и наказание
+            <a href="catalog.html">Каталог</a> / <span id="crumb-title">…</span>
         </nav>
         <article class="book">
             <figure>
-                <img src="covers/2.svg" alt="Обложка «Преступление и наказание», Фёдор Достоевский" width="300" height="450">
+                <img id="book-cover" alt="Обложка книги" width="300" height="450">
             </figure>
 
             <section class="info">
-                <h1>Преступление и наказание</h1>
-                <p class="muted">Фёдор Достоевский</p>
-                <p>Бедный студент решается на преступление ради «высокой» идеи и сталкивается с собственной совестью.</p>
+                <h1 id="book-title">Загружаем…</h1>
+                <p class="muted" id="book-author"></p>
+                <p id="book-desc"></p>
 
                 <table class="spec">
                     <caption class="sr-only">Характеристики книги</caption>
                     <tr>
                         <th scope="row">Автор</th>
-                        <td>Фёдор Достоевский</td>
+                        <td id="spec-author"></td>
                     </tr>
                     <tr>
                         <th scope="row">Жанр</th>
-                        <td>Роман</td>
+                        <td id="spec-genre"></td>
                     </tr>
                     <tr>
                         <th scope="row">Год первого издания</th>
-                        <td>1866</td>
+                        <td id="spec-year"></td>
                     </tr>
                     <tr>
                         <th scope="row">Страниц</th>
-                        <td>560</td>
+                        <td id="spec-pages"></td>
                     </tr>
                     <tr>
                         <th scope="row">Переплёт</th>
@@ -67,10 +70,22 @@
                     </tr>
                 </table>
 
-                <p class="price big">520 ₽</p>
-                <a class="btn" href="cart.html">Добавить в корзину</a>
+                <p class="price big" id="book-price"></p>
+                <p class="status" id="book-status" role="status" hidden></p>
+                <div class="buy">
+                    <button class="btn" type="button" id="cart-btn">Добавить в корзину</button>
+                    <button class="btn alt" type="button" id="later-btn">Отложить на потом</button>
+                </div>
             </section>
         </article>
+
+        <section id="book-not-found" hidden>
+            <h2>Книга не найдена</h2>
+            <p>
+                Похоже, такой книги в каталоге нет.
+                <a href="catalog.html">Откройте каталог</a> и выберите другую.
+            </p>
+        </section>
     </main>
 
     <footer>
@@ -78,5 +93,7 @@
             <small>Читающие мотыльки. Книжный магазин. Санкт-Петербург, пр. Ветеранов, 155</small>
         </p>
     </footer>
+    <script src="api.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

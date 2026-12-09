@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Книжный магазин «Читающие Мотыльки»">
+    <title>Каталог — Читающие Мотыльки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="main.html">
+            <img src="logo.png" alt="Логотип магазина «Читающие мотыльки»" width="40" height="40">
+            <span>Читающие мотыльки</span>
+        </a>
+
+        <nav aria-label="Основное меню">
+            <a href="main.html">Главная</a>
+            <a href="catalog.html" aria-current="page">Каталог</a>
+            <a href="cart.html">Корзина</a>
+            <a href="later.html">Прочитать позже</a>
+            <a href="about.html">О магазине</a>
+            <a href="contacts.html">Контакты</a>
+                <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Каталог</h1>
+
+        <form class="filters" id="filters" aria-label="Фильтры и сортировка" novalidate>
+            <label>
+                Жанр
+                <!-- список жанров подставляется из базы, поэтому вариантов пока нет -->
+                <select name="genre">
+                    <option value="">Все жанры</option>
+                </select>
+            </label>
+
+            <label>Цена до, ₽
+                <input type="number" name="maxPrice" inputmode="numeric" placeholder="1000" aria-describedby="err-maxPrice">
+                <span class="error" id="err-maxPrice"></span>
+            </label>
+
+            <label>Автор
+                <input type="text" name="author" placeholder="Имя или фамилия" aria-describedby="err-author">
+                <span class="error" id="err-author"></span>
+            </label>
+
+            <label>Сортировка
+                <select name="sort">
+                    <option value="title">По названию</option>
+                    <option value="price-asc">Сначала дешевле</option>
+                    <option value="price-desc">Сначала дороже</option>
+                    <option value="year">По году издания</option>
+                </select>
+            </label>
+
+            <button class="btn" type="submit">Применить</button>
+            <button class="btn alt" type="reset">Сбросить</button>
+        </form>
+
+        <section>
+            <h2>Все книги</h2>
+            <p class="muted" id="catalog-count" role="status">Загружаем книги с сервера…</p>
+            <p class="muted" id="catalog-empty" hidden>По вашим условиям ничего не найдено.</p>
+            <ul class="grid" id="book-list">
+                <li class="muted">Загружаем книги с сервера…</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            <small>Читающие мотыльки. Книжный магазин. Санкт-Петербург, пр. Ветеранов, 155.</small>
+        </p>
+    </footer>
+    <script src="api.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

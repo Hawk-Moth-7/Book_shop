@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Книжный магазин «Читающие мотыльки»">
+    <title>Личный кабинет — Читающие мотыльки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="main.html">
+            <img src="logo.png" alt="Логотип магазина «Читающие мотыльки»" width="40" height="40">
+            <span>Читающие мотыльки</span>
+        </a>
+        <nav aria-label="Основное меню">
+            <a href="main.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="cart.html">Корзина</a>
+            <a href="later.html">Прочитать позже</a>
+            <a href="about.html">О магазине</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="login.html" aria-current="page">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Личный кабинет</h1>
+        <p class="status" id="profile-status" role="status" hidden></p>
+
+        <!-- Страница открывается только после входа: данные и заказы видны
+             только владельцу аккаунта -->
+        <div id="profile-box">
+            <section class="feedback narrow">
+                <h2>Мои данные</h2>
+                <dl>
+                    <dt>Имя</dt>
+                    <dd id="profile-name"></dd>
+                    <dt>Почта</dt>
+                    <dd id="profile-email"></dd>
+                    <dt>С нами с</dt>
+                    <dd id="profile-since"></dd>
+                </dl>
+                <button class="btn alt" type="button" id="logout-btn">Выйти</button>
+            </section>
+
+            <section>
+                <h2>Мои заказы</h2>
+                <p class="muted" id="orders-empty" hidden>
+                    Вы пока ничего не заказали.
+                    <a href="catalog.html">Каталог</a> как раз ждёт.
+                </p>
+                <div class="scroll" role="region" aria-label="Мои заказы" tabindex="0">
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Заказ</th>
+                                <th scope="col">Книга</th>
+                                <th scope="col">Автор</th>
+                                <th scope="col">Кол-во</th>
+                                <th scope="col">Сумма</th>
+                                <th scope="col">Статус</th>
+                                <th scope="col">Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-body">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            <small>Читающие мотыльки. Книжный магазин. Санкт-Петербург, пр. Ветеранов, 155</small>
+        </p>
+    </footer>
+    <script src="api.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

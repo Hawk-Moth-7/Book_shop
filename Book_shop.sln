@@ -4,32 +4,21 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 16.0.35706.149
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{47252DB9-8468-4BC0-B68C-7568AA63DD4A}"
-	ProjectSection(SolutionItems) = preProject
-		404.html = 404.html
-		about.html = about.html
-		book-1.html = book-1.html
-		book-10.html = book-10.html
-		book-11.html = book-11.html
-		book-12.html = book-12.html
-		book-2.html = book-2.html
-		book-3.html = book-3.html
-		book-4.html = book-4.html
-		book-5.html = book-5.html
-		book-6.html = book-6.html
-		book-7.html = book-7.html
-		book-8.html = book-8.html
-		book-9.html = book-9.html
-		Cart.html = Cart.html
-		Catalog.html = Catalog.html
-		Contacts.html = Contacts.html
-		main.html = main.html
-		script.js = script.js
-		style.css = style.css
-	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "site", "site", "{A10E54AE-A679-4AC1-A32E-E45106E971A0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "__pycache__", "__pycache__", "{78A396A8-D025-4387-8630-EF64ABBA06FE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "covers", "covers", "{6A83E438-68F0-4297-B101-BF67598D15D6}"
 EndProject
 Global
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A10E54AE-A679-4AC1-A32E-E45106E971A0} = {47252DB9-8468-4BC0-B68C-7568AA63DD4A}
+		{78A396A8-D025-4387-8630-EF64ABBA06FE} = {47252DB9-8468-4BC0-B68C-7568AA63DD4A}
+		{6A83E438-68F0-4297-B101-BF67598D15D6} = {A10E54AE-A679-4AC1-A32E-E45106E971A0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {14DFB670-14B6-4683-9440-2B0A7BB7FBA7}

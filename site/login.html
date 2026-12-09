@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Книжный магазин «Читающие мотыльки»">
+    <title>Вход — Читающие мотыльки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="main.html">
+            <img src="logo.png" alt="Логотип магазина «Читающие мотыльки»" width="40" height="40">
+            <span>Читающие мотыльки</span>
+        </a>
+        <nav aria-label="Основное меню">
+            <a href="main.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="cart.html">Корзина</a>
+            <a href="later.html">Прочитать позже</a>
+            <a href="about.html">О магазине</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="login.html" aria-current="page">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Вход</h1>
+        <section class="feedback narrow">
+            <form id="login-form" novalidate aria-label="Форма входа">
+                <label>
+                    Почта
+                    <input type="email" name="email" autocomplete="email" required aria-describedby="err-email">
+                    <span class="error" id="err-email"></span>
+                </label>
+                <label>
+                    Пароль
+                    <input type="password" name="password" autocomplete="current-password" required aria-describedby="err-password">
+                    <span class="error" id="err-password"></span>
+                </label>
+                <button class="btn" type="submit">Войти</button>
+                <p class="error" id="login-error" role="alert" hidden></p>
+                <p class="muted">Нет аккаунта? <a href="register.html">Зарегистрируйтесь</a> —
+                    на это уйдёт полминуты.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            <small>Читающие мотыльки. Книжный магазин. Санкт-Петербург, пр. Ветеранов, 155</small>
+        </p>
+    </footer>
+    <script src="api.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

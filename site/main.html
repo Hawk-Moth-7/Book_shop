@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Книжный магазин 'Читающие Мотыльки'">
+    <title>Книжный магазин "Читающие мотыльки"</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="main.html">
+            <img src="logo.png" alt="Логотип магазина" width="40" height="40">
+            <span>Читающие мотыльки</span>
+        </a>
+        <nav aria-label="Основное меню">
+            <a href="main.html" aria-current="page">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="cart.html">Корзина</a>
+            <a href="later.html">Прочитать позже</a>
+            <a href="about.html">О магазине</a>
+            <a href="contacts.html">Контакты</a>
+                <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Летим на свет знаний</h1>
+            <p>Собрание лучших произведений русской классики. Отобраны лучшие издания для просвещения себя и близких</p>
+            <a class="btn" href="catalog.html">Открыть каталог</a>
+        </section>
+
+        <section>
+            <h2>Книги месяца</h2>
+            <!-- подборку подставляет script.js по данным из базы (поле featured) -->
+            <ul class="grid" id="featured-list">
+                <li class="muted">Загружаем книги месяца с сервера…</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            <small>Читающие мотыльки. Книжный магазин. Санкт-Петербург, пр. Ветеранов, 155.</small>
+        </p>
+    </footer>
+    <script src="api.js" defer></script>
+    <script src="script.js" defer></script>
+
+</body>
+</html>

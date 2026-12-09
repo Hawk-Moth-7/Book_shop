@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Книжный магазин «Читающие мотыльки»">
+    <title>Корзина — Читающие мотыльки</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <header>
+        <a class="logo" href="main.html">
+            <img src="logo.png" alt="Логотип магазина «Читающие мотыльки»" width="40" height="40">
+            <span> Читающие мотыльки</span>
+        </a>
+        <nav aria-label="Основное меню">
+            <a href="main.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="cart.html" aria-current="page">Корзина</a>
+            <a href="later.html">Прочитать позже</a>
+            <a href="about.html">О магазине</a>
+            <a href="contacts.html">Контакты</a>
+                <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Корзина</h1>
+        <section>
+            <h2>Выбранные книги</h2>
+            <!-- цены и названия подставляет script.js по данным из базы,
+                 состав корзины хранится в localStorage -->
+            <p class="muted" id="cart-empty" hidden>
+                Корзина пустая.
+                <a href="catalog.html">Перейти в каталог</a>
+                , чтобы выбрать книги.
+            </p>
+            <p class="muted" id="cart-empty-table" hidden>Загружаем корзину…</p>
+
+            <div id="cart-wrapper">
+                <div class="scroll" role="region" aria-label="Выбранные книги" tabindex="0">
+                    <table class="cart">
+                        <thead>
+                            <tr>
+                                <th scope="col">
+                                    <span class="sr-only">Обложка</span>
+                                </th>
+                                <th scope="col">Книга</th>
+                                <th scope="col">Цена</th>
+                                <th scope="col">Кол-во</th>
+                                <th scope="col">Сумма</th>
+                                <th scope="col">
+                                    <span class="sr-only">Действие</span>
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="total">
+                    Итого:
+                    <strong id="total"></strong>
+                </p>
+                <button class="btn" type="button" id="checkout-btn">Оформить заказ</button>
+            </div>
+
+            <p class="status" id="cart-login-msg" hidden>
+                Чтобы оформить заказ, <a href="login.html">войдите</a> или
+                <a href="register.html">зарегистрируйтесь</a> — заказы сохраняются в базе.
+            </p>
+            <p class="success" id="cart-success" role="status" hidden></p>
+            <p class="error" id="cart-error" role="alert" hidden></p>
+        </section>
+
+        <section>
+            <h2>Сравнение книг</h2>
+            <p class="muted">Первые три книги каталога по характеристикам из базы:</p>
+            <div class="scroll" role="region" aria-label="Таблица сравнения" tabindex="0" id="compare">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            <small>Читающие мотыльки. Книжный магазин. Санкт-Петербург, пр. Ветеранов, 155.</small>
+        </p>
+    </footer>
+    <script src="api.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="ru">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Книжный магазин «Читающие мотыльки»">
-    <title>Страница не найдена — Читающие мотыльки</title>
+    <title>Прочитать позже — Читающие мотыльки</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -19,18 +19,22 @@
             <a href="main.html">Главная</a>
             <a href="catalog.html">Каталог</a>
             <a href="cart.html">Корзина</a>
+            <a href="later.html" aria-current="page">Прочитать позже</a>
             <a href="about.html">О магазине</a>
             <a href="contacts.html">Контакты</a>
+            <a href="login.html">Войти</a>
         </nav>
     </header>
 
-    <main class="">
-        <section class="hero">
-            <h1>404. Страница не найдена</h1>
-            <p>Возможно, адрес введён с ошибкой или страница была перенесена. Вернитесь на главную страницу или поищите книгу в каталоге</p>
-            <a class="btn" href="main.html">На главную</a>
-            <a class="btn" href="catalog.html">В каталог</a>
-        </section>
+    <main>
+        <h1>Прочитать позже</h1>
+        <p class="muted" id="later-count" role="status">Отложено книг: 0</p>
+        <p class="muted" id="later-empty" hidden>
+            Пока ничего не отложено. Откройте
+            <a href="catalog.html">каталог</a>,
+            зайдите на страницу книги и нажмите «Отложить на потом».
+        </p>
+        <ul class="grid" id="later-list"></ul>
     </main>
 
     <footer>
@@ -38,6 +42,7 @@
             <small>Читающие мотыльки. Книжный магазин. Санкт-Петербург, пр. Ветеранов, 155</small>
         </p>
     </footer>
+    <script src="api.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>
