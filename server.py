@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
 # путь к базе берётся из переменной окружения, если она задана (см. Dockerfile)
-DB_PATH = Path(os.environ.get("SHOP_DB_PATH") or (BASE_DIR /data "shop.db"))
+DB_PATH = Path(os.environ.get("SHOP_DB_PATH") or (BASE_DIR / "shop.db"))
 
 app = FastAPI(
     title="Читающие мотыльки",

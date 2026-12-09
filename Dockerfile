@@ -1,4 +1,4 @@
-# Образ «Читающие мотыльки»: python:3.12-slim, uvicorn, база SQLite на томе.
+﻿# Образ «Читающие мотыльки»: python:3.12-slim, uvicorn, база SQLite на томе.
 # Сборка:  docker build -t bookshop .
 # Запуск:  docker run -d -p 8000:8000 -v shopdata:/data --name bookshop bookshop
 FROM python:3.12-slim
@@ -13,7 +13,7 @@ COPY . .
 
 # файл базы живёт вне слоёв контейнера и переживает пересоздание
 RUN mkdir -p /data
-ENV SHOP_DB_PATH=/data/shop.db
+ENV SHOP_DB_PATH=/shop.db
 
 EXPOSE 8000
 CMD ["sh", "-c", "uvicorn server:app --host 0.0.0.0 --port ${SHOP_PORT:-8000}"]
