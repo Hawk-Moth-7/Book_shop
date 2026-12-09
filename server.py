@@ -1,4 +1,4 @@
-# Сервер магазина «Читающие мотыльки». ПР3: FastAPI + SQLite.
+﻿# Сервер магазина «Читающие мотыльки». ПР3: FastAPI + SQLite.
 #
 # Запуск из папки проекта:
 #     python init_db.py    — один раз, чтобы создать базу с книгами
@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
 # путь к базе берётся из переменной окружения, если она задана (см. Dockerfile)
-DB_PATH = Path(os.environ.get("SHOP_DB_PATH") or (BASE_DIR / "shop.db"))
+DB_PATH = Path(os.environ.get("SHOP_DB_PATH") or (BASE_DIR /data "shop.db"))
 
 app = FastAPI(
     title="Читающие мотыльки",
