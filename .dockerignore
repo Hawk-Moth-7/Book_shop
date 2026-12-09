@@ -1,5 +1,5 @@
-.git
-.vs
+shop.db
+.git/
 __pycache__
 *.pyc
 *.whl

@@ -1,6 +1,7 @@
 ﻿# база данных с данными: каждый создаёт её у себя командой python init_db.py
 shop.db
-.vs
+
 # служебные папки Python
 __pycache__/
 *.pyc
+.vs/
